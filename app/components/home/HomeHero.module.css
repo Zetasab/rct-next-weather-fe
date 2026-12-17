@@ -83,6 +83,11 @@
   animation: sunrise 1.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
+/* Espera a que se levante la cortina de SplashScreen; si no, amanecería detrás de ella */
+:global(html[data-splash="in"]) .sun {
+  animation-play-state: paused;
+}
+
 .cloud {
   position: absolute;
   color: var(--cloud);

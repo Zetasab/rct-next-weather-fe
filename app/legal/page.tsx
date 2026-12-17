@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { OWNER } from "@/lib/legal";
 import { SITE_NAME } from "@/lib/site";
 import ContactLink from "../components/legal/ContactLink";
 import LegalPage from "../components/legal/LegalPage";
 
 export const metadata: Metadata = {
   title: "Aviso legal",
-  description: "Quién está detrás de esta web, de dónde salen los datos y condiciones de uso.",
+  description: "Cómo contactar, de dónde salen los datos y condiciones de uso.",
 };
 
 export default function LegalNoticePage() {
@@ -16,9 +15,9 @@ export default function LegalNoticePage() {
       title="Aviso legal"
       summary={`${SITE_NAME} es un proyecto personal y gratuito. No tiene publicidad, pagos ni cuentas de usuario.`}
     >
-      <h2>Titular</h2>
+      <h2>Contacto</h2>
       <p>
-        El responsable de esta web es {OWNER.name}. Puedes escribir a <ContactLink />.
+        Para hablar con el responsable de esta web, escribe a <ContactLink />.
       </p>
 
       <h2>El pronóstico es orientativo</h2>

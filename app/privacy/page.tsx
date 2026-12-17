@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { OWNER } from "@/lib/legal";
 import ContactLink from "../components/legal/ContactLink";
 import LegalPage from "../components/legal/LegalPage";
 
@@ -17,7 +16,7 @@ export default function PrivacyPage() {
     >
       <h2>Responsable</h2>
       <p>
-        {OWNER.name}. Para cualquier duda sobre tus datos, escribe a <ContactLink />.
+        Para hablar con el responsable de la web o preguntar por tus datos, escribe a <ContactLink />.
       </p>
 
       <h2>Qué guardamos de tu visita</h2>

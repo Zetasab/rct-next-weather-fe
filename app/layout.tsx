@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Gabarito, Hanken_Grotesk } from "next/font/google";
 import { getPageTitle, SITE_NAME } from "@/lib/site";
+import { SPLASH_SCRIPT } from "@/lib/splashScript";
 import SettingsMenu from "./components/SettingsMenu";
 import SiteNav from "./components/SiteNav";
+import SplashScreen from "./components/SplashScreen";
 import VisitTracker from "./components/VisitTracker";
 import "./globals.css";
 
@@ -35,8 +37,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: SPLASH_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col">
+        <SplashScreen />
         <SiteNav />
         {children}
         <SettingsMenu />
