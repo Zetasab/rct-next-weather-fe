@@ -1,0 +1,117 @@
+/* Por encima del nav y del botón de ajustes, que están en 1100 */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgb(8 18 36 / 0.6);
+  backdrop-filter: blur(3px);
+  transition: opacity 0.35s;
+}
+
+.panel {
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 1200;
+  width: min(21rem, 86vw);
+  padding: 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 28px 0 0 28px;
+  background: linear-gradient(#14264a, #1f4a8a);
+  color: #ffffff;
+  box-shadow: -16px 0 40px rgb(8 18 36 / 0.4);
+  outline: none;
+  transition: transform 0.45s var(--ease);
+}
+
+.backdrop[data-starting-style],
+.backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+.panel[data-starting-style],
+.panel[data-ending-style] {
+  transform: translateX(100%);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.item {
+  animation: item-in 0.45s var(--ease) backwards;
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 58px;
+  padding: 0 14px 0 8px;
+  border-radius: 18px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s;
+}
+
+.link:hover,
+.link:active {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.link[aria-current="page"] {
+  background: #ffffff;
+  color: #12263a;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.link[aria-current="page"] .icon {
+  background: #1b62b5;
+  color: #ffffff;
+}
+
+.arrow {
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  opacity: 0.6;
+}
+
+.link:focus-visible,
+.close:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .panel {
+    transition: none;
+  }
+
+  .item {
+    animation: none;
+  }
+}

@@ -1,26 +1,233 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+/* El modo oscuro depende del botón del nav, no de la configuración del sistema */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Los nombres son los que usan los componentes de shadcn; --nav es propio */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #e9f1f8;
+  --foreground: #12263a;
+  --card: #ffffff;
+  --card-foreground: #12263a;
+  --popover: #ffffff;
+  --popover-foreground: #12263a;
+  --primary: #1b62b5;
+  --primary-foreground: #ffffff;
+  --secondary: #d3e2f0;
+  --secondary-foreground: #12263a;
+  --muted: #d9e6f2;
+  --muted-foreground: #4a6076;
+  --accent: #e1ecf6;
+  --accent-foreground: #12263a;
+  --destructive: #b3261e;
+  --border: #c9d8e6;
+  --input: #6f8599;
+  --ring: #1b62b5;
+  --radius: 0.625rem;
+  --nav: #12263a;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #12203a;
+  --foreground: #eef4fb;
+  --card: #1b2d4d;
+  --card-foreground: #eef4fb;
+  --popover: #1b2d4d;
+  --popover-foreground: #eef4fb;
+  --primary: #8cc4ff;
+  --primary-foreground: #12203a;
+  --secondary: #2a4068;
+  --secondary-foreground: #eef4fb;
+  --muted: #253a5e;
+  --muted-foreground: #a9bcd3;
+  --accent: #2a4068;
+  --accent-foreground: #eef4fb;
+  --destructive: #ff9b91;
+  --border: #34496c;
+  --input: #7d94b3;
+  --ring: #8cc4ff;
+  --nav: #2b4470;
 }
 
 @theme inline {
+  --font-sans: var(--font-hanken);
+  --font-heading: var(--font-gabarito);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    transition: background-color 0.3s;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Leaflet crea estas etiquetas fuera de React; el marcador mide 0x0 y la punta de la etiqueta cae sobre la ciudad.
+   Si cambia el tamaño hay que cambiarlo también en CityLayer.tsx */
+.city-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 12px;
+  transform: translate(-50%, calc(-100% - 8px));
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 2px 8px rgb(12 30 52 / 0.35);
+  font-family: var(--font-hanken);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.city-label::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 14px;
+  height: 8px;
+  margin: -0.5px 0 0 -7px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.city-label strong {
+  font-family: var(--font-gabarito);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Los iconos traen mucho margen transparente; los márgenes negativos lo recortan */
+.city-label-icon {
+  width: 40px;
+  height: 40px;
+  margin: 0 -4px 0 -8px;
+}
+
+.continent-label {
+  position: absolute;
+  width: max-content;
+  max-width: 130px;
+  padding: 6px 12px;
+  transform: translate(-50%, -50%);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 2px 8px rgb(12 30 52 / 0.35);
+  font-family: var(--font-gabarito);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.city-marker:hover :is(.city-label, .continent-label),
+.city-marker:focus-visible :is(.city-label, .continent-label) {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* Al pulsar un país el navegador dibuja un recuadro de foco; el borde más grueso ya indica la selección */
+path.leaflet-interactive:focus {
+  outline: none;
+}
+
+/* El mapa de fondo solo existe en claro; en modo oscuro se invierte conservando los tonos */
+[data-theme="dark"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9);
+}
+
+/* Con html delante para ganar a los estilos de Leaflet, que se cargan después */
+html .leaflet-container {
+  /* El color del mar, porque en pantallas anchas el mapa del mundo no llega a los lados */
+  background: #aad3df;
+  font-family: inherit;
+}
+
+html[data-theme="dark"] .leaflet-container {
+  background: #224650;
+}
+
+.leaflet-container .leaflet-popup-content-wrapper,
+.leaflet-container .leaflet-popup-tip {
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 10px 30px rgb(12 30 52 / 0.35);
+}
+
+.leaflet-container .leaflet-popup-content-wrapper {
+  overflow: hidden;
+  padding: 0;
+  border-radius: 22px;
+}
+
+.leaflet-container .leaflet-popup-content {
+  width: auto !important;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.leaflet-container .leaflet-popup a.leaflet-popup-close-button {
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 26px;
+}
+
+.leaflet-container .leaflet-popup a.leaflet-popup-close-button:is(:hover, :focus-visible) {
+  background: rgb(255 255 255 / 0.2);
+  outline: none;
 }

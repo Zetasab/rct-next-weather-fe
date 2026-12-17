@@ -1,0 +1,377 @@
+/* Por encima de los controles de Leaflet, que llegan a 1000 */
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1100;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.bar {
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --ear: 18px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(43rem, calc(100vw - 2rem));
+  height: 60px;
+  padding: 0 10px;
+  border-radius: 30px;
+  background: var(--nav);
+  color: #ffffff;
+  box-shadow: 0 10px 30px -10px rgb(12 30 52 / 0.45);
+  transform: translateY(16px);
+  pointer-events: auto;
+  transition:
+    transform 0.55s var(--ease),
+    width 0.55s var(--ease),
+    height 0.55s var(--ease),
+    border-radius 0.55s var(--ease),
+    background-color 0.3s;
+}
+
+.bar[data-mode="notch"] {
+  width: min(41rem, calc(100vw - 2.5rem));
+  height: 48px;
+  border-radius: 0 0 24px 24px;
+  transform: translateY(0);
+}
+
+/* Curvas que unen la muesca con el borde superior de la pantalla */
+.bar::before,
+.bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: var(--ear);
+  height: var(--ear);
+  transform: scale(0);
+  transition: transform 0.35s var(--ease);
+}
+
+.bar::before {
+  right: calc(100% - 0.5px);
+  background: radial-gradient(circle at 0 100%, transparent calc(var(--ear) - 0.5px), var(--nav) var(--ear));
+  transform-origin: top right;
+}
+
+.bar::after {
+  left: calc(100% - 0.5px);
+  background: radial-gradient(circle at 100% 100%, transparent calc(var(--ear) - 0.5px), var(--nav) var(--ear));
+  transform-origin: top left;
+}
+
+.bar[data-mode="notch"]::before,
+.bar[data-mode="notch"]::after {
+  transform: scale(1);
+  transition-delay: 0.2s;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition:
+    opacity 0.25s,
+    transform 0.45s var(--ease);
+}
+
+.bar[data-searching] .links {
+  opacity: 0;
+  transform: translateX(-16px);
+}
+
+/* Se despliega desde la lupa hacia la izquierda hasta cubrir el nav */
+.search {
+  position: absolute;
+  inset: 0 10px;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  clip-path: inset(0 0 0 calc(100% - 40px) round 20px);
+  transition:
+    clip-path 0.45s var(--ease),
+    opacity 0.2s 0.2s;
+}
+
+/* El margen negativo deja sitio al anillo de foco del campo */
+.bar[data-searching] .search {
+  opacity: 1;
+  clip-path: inset(-4px -4px -4px -4px round 24px);
+  transition:
+    clip-path 0.45s var(--ease),
+    opacity 0.1s;
+}
+
+.toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  transition: color 0.2s;
+}
+
+.toggle:hover {
+  background: rgb(255 255 255 / 0.15);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.bar[data-searching] .toggle {
+  color: #12263a;
+}
+
+.bar[data-searching] .toggle:hover {
+  background: rgb(18 38 58 / 0.1);
+}
+
+.bar[data-searching] .toggle:focus-visible {
+  outline-color: #12263a;
+  outline-offset: -4px;
+}
+
+.toggleIcon {
+  width: 20px;
+  height: 20px;
+  animation: toggle-icon-in 0.3s var(--ease);
+}
+
+@keyframes toggle-icon-in {
+  from {
+    opacity: 0;
+    transform: rotate(-45deg) scale(0.6);
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 6px;
+  border-radius: 8px;
+}
+
+.logoIcon {
+  width: 30px;
+  height: 30px;
+}
+
+.siteName {
+  display: none;
+  font-family: var(--font-gabarito);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.menu {
+  display: none;
+}
+
+.logo:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.link {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* El fondo va aparte para que crezca sin mover el texto */
+.link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgb(255 255 255 / 0.16);
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.2s;
+}
+
+.link[aria-current="page"] {
+  color: #12263a;
+}
+
+.link[aria-current="page"]::before {
+  background: #ffffff;
+  opacity: 1;
+  transform: none;
+}
+
+.link:active::before {
+  transform: scale(0.94);
+}
+
+.linkIcon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.link[aria-current="page"] .linkIcon {
+  color: #1b62b5;
+}
+
+/* En pantallas táctiles el hover se quedaría puesto después de tocar */
+@media (hover: hover) {
+  .link:hover::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  .link:not([aria-current="page"]):hover .linkIcon {
+    color: #ffb04d;
+    transition: color 0.2s;
+  }
+
+}
+
+.link:hover .hop {
+  animation: hop 0.55s var(--ease);
+}
+
+.link:hover .scan {
+  animation: scan 0.7s ease-in-out;
+}
+
+.link:hover .unfold {
+  animation: unfold 0.6s var(--ease);
+}
+
+.link:hover .ring {
+  transform-origin: 50% 10%;
+  animation: ring 0.8s ease-in-out;
+}
+
+.link:hover .rewind {
+  animation: rewind 0.7s var(--ease);
+}
+
+@keyframes hop {
+  30% {
+    transform: translateY(-5px) scale(1.05, 1.1);
+  }
+  65% {
+    transform: translateY(0) scale(1.14, 0.86);
+  }
+}
+
+@keyframes scan {
+  25% {
+    transform: translate(-3px, -2px);
+  }
+  50% {
+    transform: translate(3px, -1px) scale(1.12);
+  }
+  75% {
+    transform: translate(1px, 2px);
+  }
+}
+
+@keyframes unfold {
+  0% {
+    transform: scaleX(1);
+  }
+  35% {
+    transform: scaleX(0.35) skewY(-8deg);
+  }
+  70% {
+    transform: scaleX(1.18) skewY(3deg);
+  }
+}
+
+@keyframes ring {
+  15% {
+    transform: rotate(18deg);
+  }
+  35% {
+    transform: rotate(-16deg);
+  }
+  55% {
+    transform: rotate(10deg);
+  }
+  75% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes rewind {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 45rem) {
+  .linkItem {
+    display: none;
+  }
+
+  .menu,
+  .siteName {
+    display: block;
+  }
+
+  /* Centra el logo en la barra sin depender de lo que midan los botones de los lados */
+  .links {
+    position: absolute;
+    inset: 0;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .logo {
+    pointer-events: auto;
+  }
+
+  .bar {
+    width: min(32rem, calc(100vw - 2rem));
+  }
+
+  .bar[data-mode="notch"] {
+    width: min(30rem, calc(100vw - 2.5rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .bar::before,
+  .bar::after,
+  .links,
+  .search,
+  .bar[data-searching] .search {
+    transition: none;
+  }
+
+  .toggleIcon,
+  .link:hover .linkIcon {
+    animation: none;
+  }
+
+  .link::before {
+    transition: none;
+  }
+}
