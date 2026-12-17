@@ -23,7 +23,7 @@ function CityWeather({ query, name }: { query: string; name?: string }) {
   const cityName = forecast?.location.name;
 
   useEffect(() => {
-    if (cityName) document.title = getPageTitle(`El tiempo en ${cityName}`);
+    if (cityName) document.title = getPageTitle(`El tiempo en ${cityName} hoy y los próximos días`);
   }, [cityName]);
 
   if (isNotFound) {

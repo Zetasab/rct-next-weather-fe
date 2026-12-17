@@ -18,7 +18,7 @@ const bodyFont = Hanken_Grotesk({
 
 export const metadata: Metadata = {
   applicationName: SITE_NAME,
-  title: { default: SITE_NAME, template: getPageTitle("%s") },
+  title: { default: getPageTitle("El tiempo hoy y los próximos días"), template: getPageTitle("%s") },
   description: "El tiempo de hoy y de los próximos días en tu ciudad, y el mapa de todo el mundo.",
 };
 

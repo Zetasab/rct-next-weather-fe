@@ -4,7 +4,7 @@ import CityWeatherPage from "../components/city/CityWeatherPage";
 import HomeSkeleton from "../components/home/HomeSkeleton";
 
 export const metadata: Metadata = {
-  title: "El tiempo por ciudad",
+  title: "El tiempo en cada ciudad",
 };
 
 export default function CityPage() {

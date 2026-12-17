@@ -122,7 +122,7 @@ function LoadedPastDay({ query, name, date }: PastDayProps) {
   const cityName = data && (name ?? data.location.name);
 
   useEffect(() => {
-    if (cityName) document.title = getPageTitle(`${cityName}, ${formatLongDate(date).toLowerCase()}`);
+    if (cityName) document.title = getPageTitle(`El tiempo en ${cityName}, ${formatLongDate(date).toLowerCase()}`);
   }, [cityName, date]);
 
   if (isLocationNotFound(error)) {

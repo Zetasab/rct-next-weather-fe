@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import MapLoader from "../components/MapLoader";
 
 export const metadata: Metadata = {
-  title: "Mapa del tiempo",
+  title: "Mapa del tiempo en todo el mundo",
 };
 
 export default function MapPage() {

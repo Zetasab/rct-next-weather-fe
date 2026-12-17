@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import SearchPage from "../components/search/SearchPage";
 
 export const metadata: Metadata = {
-  title: "Buscar ciudad",
+  title: "Busca el tiempo de tu ciudad",
 };
 
 export default function Page() {

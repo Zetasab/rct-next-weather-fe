@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import AlertsPage from "../components/alerts/AlertsPage";
 
 export const metadata: Metadata = {
-  title: "Alertas del tiempo",
+  title: "Alertas por mal tiempo en tu ciudad",
 };
 
 export default function Page() {

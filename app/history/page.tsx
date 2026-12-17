@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import HistoryPage from "../components/history/HistoryPage";
 
 export const metadata: Metadata = {
-  title: "Historial del tiempo",
+  title: "Historial del tiempo desde 2010",
 };
 
 export default function Page() {
